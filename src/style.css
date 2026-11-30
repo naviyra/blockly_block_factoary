@@ -1,0 +1,53 @@
+:root {
+  --ink: #17313e; --soft: #51697a; --page: #e9eef2; --surface: #fff; --line: #c3d0d9;
+  --bar: #0f5b6e; --accent: #f2a71b; --warn: #8a3b12; --block: #5b67a5;
+  color-scheme: light;
+  font: 15px/1.45 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif;
+}
+:root[data-theme='dark'] {
+  --ink: #dce8ee; --soft: #9db3c0; --page: #14242d; --surface: #1b303b; --line: #35505f;
+  --bar: #0b3f4d; --warn: #ffb48a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--page); color: var(--ink); }
+h1, h2 { margin: 0; font-weight: 600; }
+h1 { font-size: 1.4rem; color: #fff; }
+h2 { font-size: 1.05rem; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 10px 16px; background: var(--bar); }
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+#status { color: #fff; margin-left: auto; }
+button, select, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 5px 11px; }
+button { cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #17313e; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 3fr) minmax(340px, 2fr); }
+#editor { min-height: 0; position: relative; }
+aside { overflow-y: auto; border-left: 1px solid var(--line); }
+aside > * { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+/* The bench takes on the colour of the block being built. */
+.bench { border-top: 6px solid var(--block); background: color-mix(in srgb, var(--block) 14%, var(--page)); }
+#preview { height: 420px; margin-top: 8px; position: relative; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#issues { margin: 8px 0 0; padding-left: 20px; color: var(--warn); }
+#issues:empty { display: none; }
+#options { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+#options label { display: grid; color: var(--soft); }
+pre { margin: 8px 0 0; padding: 12px; overflow: auto; background: var(--surface); border-radius: 4px; font: 13px/1.5 Consolas, Menlo, monospace; }
+dialog { width: min(600px, 92vw); max-height: 85dvh; overflow: auto; background: var(--page); color: var(--ink); border: 0; border-top: 6px solid var(--accent); padding: 20px; }
+dialog::backdrop { background: rgb(10 30 40 / .55); }
+dialog form { text-align: right; }
+dialog textarea { width: 100%; font: 13px/1.5 Consolas, Menlo, monospace; }
+#importError { color: var(--warn); }
+.blocks { list-style: none; padding: 0; display: grid; gap: 4px; }
+.blocks button { width: 100%; text-align: left; border-left: 8px solid var(--swatch); overflow-wrap: anywhere; }
+.blocks small { display: block; color: var(--soft); font-size: .9em; }
+.blocks [aria-current] { font-weight: 600; background: color-mix(in srgb, var(--swatch) 18%, var(--surface)); }
+.blocklySvg, .blocklyMainBackground { background: transparent; }
+#preview .blocklyMainBackground { stroke: none; }
+@media (max-width: 800px) {
+  body { height: auto; }
+  main { display: block; }
+  #editor { height: 65dvh; }
+  aside { border-left: 0; }
+}

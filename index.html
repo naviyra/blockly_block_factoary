@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Block Factory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23f2a71b' d='M3 4h18v14h-9l-2 3H7l-2-3H3z'/></svg>">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header>
+    <h1>Block Factory</h1>
+    <nav aria-label="Block actions">
+      <button id="new" class="primary">Create new block</button>
+      <button id="load">Load block</button>
+      <button id="samples">Samples</button>
+      <button id="copyBlock">Duplicate</button>
+      <button id="import">Import</button>
+      <button id="export">Export all</button>
+      <button id="delete">Delete</button>
+    </nav>
+    <span id="status" role="status"></span>
+    <button id="theme">Dark theme</button>
+  </header>
+  <main>
+    <div id="editor" aria-label="Block editor"></div>
+    <aside>
+      <section class="bench">
+        <div class="row"><h2>Preview</h2>
+          <label>Renderer <select id="renderer">
+            <option value="geras">Geras</option><option value="thrasos">Thrasos</option><option value="zelos">Zelos</option>
+          </select></label></div>
+        <div id="preview"></div>
+        <ul id="issues" aria-live="polite"></ul>
+      </section>
+      <form id="options">
+        <label>Definition <select name="format"><option value="json">JSON</option><option value="js">JavaScript</option></select></label>
+        <label>Loading <select name="imports"><option value="esm">Import (esm/cjs)</option><option value="script">Script tags</option></select></label>
+        <label>Generator <select name="language"></select></label>
+      </form>
+      <section><div class="row"><h2>Code headers</h2><button data-copy="headers">Copy</button></div><pre id="headers" tabindex="0"></pre></section>
+      <section><div class="row"><h2>Block definition</h2><button data-copy="definition">Copy</button></div><pre id="definition" tabindex="0"></pre></section>
+      <section id="mutatorSection"><div class="row"><h2>Mutator (load before the definition)</h2><button data-copy="mutator">Copy</button></div><pre id="mutator" tabindex="0"></pre></section>
+      <section><div class="row"><h2>Generator stub</h2><button data-copy="stub">Copy</button></div><pre id="stub" tabindex="0"></pre></section>
+    </aside>
+  </main>
+
+  <dialog id="loadDialog" aria-labelledby="loadTitle">
+    <h2 id="loadTitle">Load block</h2>
+    <ul id="library" class="blocks"></ul>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <dialog id="samplesDialog" aria-labelledby="samplesTitle">
+    <h2 id="samplesTitle">Sample blocks</h2>
+    <p>Opening a sample adds your own copy to the library.</p>
+    <ul id="sampleList" class="blocks"></ul>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <dialog id="importDialog" aria-labelledby="importTitle">
+    <h2 id="importTitle">Import blocks</h2>
+    <p>Paste a JSON block definition, or an array of them. Each one is added to your library.</p>
+    <textarea id="importText" rows="12" spellcheck="false" aria-label="JSON definition"></textarea>
+    <p id="importError" role="alert"></p>
+    <div class="row">
+      <label class="file">Open a JSON file <input id="importFile" type="file" accept=".json,application/json"></label>
+      <span><button id="importCancel">Cancel</button> <button id="importGo" class="primary">Import</button></span>
+    </div>
+  </dialog>
+  <dialog id="deleteDialog" aria-labelledby="deleteTitle">
+    <h2 id="deleteTitle">Delete block</h2>
+    <p id="deleteText"></p>
+    <form method="dialog"><button value="no">Keep block</button> <button value="yes" class="primary">Delete block</button></form>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

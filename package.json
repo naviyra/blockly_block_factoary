@@ -1,0 +1,20 @@
+{
+  "name": "blockly-block-factory",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-media.mjs",
+    "prebuild": "node scripts/copy-media.mjs",
+    "dev": "vite --port 5180 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "blockly": "^13.5.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  }
+}
