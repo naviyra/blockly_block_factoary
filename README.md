@@ -7,6 +7,12 @@ Design custom Blockly blocks, including mutator blocks, and copy out the code.
     npm test
     npm run build    # static site in dist/
 
+## Publishing on GitHub Pages
+
+The source `index.html` cannot run on its own; the site must be the built `dist/` folder.
+`.github/workflows/pages.yml` tests, builds and publishes it on every push to `main`.
+In the repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** once.
+
 ## Making a mutator
 
 1. Drag a **repeatable section** (copied many times) or **optional section** (on/off) from the Mutator category into the block's inputs.
