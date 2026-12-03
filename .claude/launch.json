@@ -1,1 +1,28 @@
-{"version":"0.0.1","configurations":[{"name":"factory","runtimeExecutable":"npm","runtimeArgs":["run","dev"],"port":5180}]}
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "factory",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "pages-check",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "vite",
+        "preview",
+        "--port",
+        "5181",
+        "--strictPort",
+        "--base",
+        "/blockly_block_factoary/"
+      ],
+      "port": 5181
+    }
+  ]
+}
