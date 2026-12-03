@@ -329,6 +329,28 @@ $('renderer').onchange = () => {
   refresh();
 };
 
+// ---- installing as an app ----
+// Chrome and Samsung Internet offer this prompt once the page qualifies.
+let installPrompt;
+addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  installPrompt = event;
+  $('install').hidden = false;
+});
+$('install').onclick = async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  const {outcome} = await installPrompt.userChoice;
+  installPrompt = null;
+  $('install').hidden = true;
+  if (outcome === 'accepted') say('Installing Block Factory');
+};
+addEventListener('appinstalled', () => { $('install').hidden = true; });
+// Only the built site registers it: in development it would serve stale files.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => say('Offline use is not available in this browser'));
+}
+
 setTheme(library.settings.theme === 'dark' ? 'dark' : 'light');
 makePreview();
 if (!(library.get(library.current) && load(library.current)) && !library.entries().some(([id]) => load(id))) startNew();

@@ -13,6 +13,12 @@ The source `index.html` cannot run on its own; the site must be the built `dist/
 `.github/workflows/pages.yml` tests, builds and publishes it on every push to `main`.
 In the repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** once.
 
+## Installing on a phone
+
+Open the published site in Chrome or Samsung Internet and tap **Install app** in the header,
+or use the browser menu: **Add page to → Home screen** (Samsung Internet) or **Add to home screen** (Chrome).
+The app then opens full screen and works offline. Blocks saved in the browser and in the app are kept separately.
+
 ## Making a mutator
 
 1. Drag a **repeatable section** (copied many times) or **optional section** (on/off) from the Mutator category into the block's inputs.
